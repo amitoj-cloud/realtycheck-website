@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Listings — RealtyCheck Delhi-NCR</title>
+  <meta name="description" content="Browse curated residential and commercial property listings across Delhi-NCR. Filter by location, type, and budget." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .listings-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      position: sticky;
+      top: 84px;
+    }
+
+    .sidebar-section { margin-bottom: 28px; }
+    .sidebar-section:last-child { margin-bottom: 0; }
+    .sidebar-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .sidebar-radio, .sidebar-checkbox {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-radio label, .sidebar-checkbox label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+    }
+
+    .sidebar-radio label:hover, .sidebar-checkbox label:hover { background: var(--bg-alt); }
+
+    .sidebar-radio input, .sidebar-checkbox input {
+      accent-color: var(--navy);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    .price-range {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .price-range input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .price-range input:focus { border-color: var(--navy); }
+
+    .listings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .listings-count {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .listings-count strong { color: var(--text-main); }
+
+    .sort-select {
+      padding: 8px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-body);
+      background: white;
+      cursor: pointer;
+      outline: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23718096' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 28px;
+    }
+
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 24px;
+      color: var(--text-muted);
+    }
+    .no-results__icon { font-size: 3rem; margin-bottom: 16px; }
+    .no-results h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text-body); font-family: 'Inter', sans-serif; }
+    .no-results p { font-size: 0.88rem; }
+
+    .listing-detail-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(13,31,60,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .listing-detail-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .listing-detail {
+      background: white;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .listing-detail__img {
+      height: 220px;
+      background: linear-gradient(135deg, #E8EDF5, #D4DCE8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .listing-detail__body { padding: 28px 32px 32px; }
+    .listing-detail__close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: white;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .listing-detail__header { position: relative; }
+
+    .detail-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 20px 0;
+      padding: 20px;
+      background: var(--bg-alt);
+      border-radius: var(--radius-md);
+    }
+
+    .detail-stat { text-align: center; }
+    .detail-stat__val { font-size: 1rem; font-weight: 700; color: var(--navy); }
+    .detail-stat__label { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+
+    .highlights-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .highlight-chip {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      color: var(--text-body);
+      font-weight: 500;
+    }
+
+    .enquiry-form { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .enquiry-form h4 { margin-bottom: 16px; font-size: 0.95rem; }
+
+    @media (max-width: 900px) {
+      .listings-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .listings-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <div class="nav__logo-mark">RC</div>
+      <div class="nav__logo-text">
+        RealtyCheck
+        <span class="nav__logo-sub">Real Estate Advisory</span>
+      </div>
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="market.html">Market Insights</a></li>
+      <li><a href="listings.html" class="active">Listings</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="about.html#contact" class="btn btn--primary nav__cta">Get in Touch</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <p class="section-label">Curated Properties · Q1 2026</p>
+    <h1>Property Listings</h1>
+    <p>Browse verified residential and commercial listings across Delhi-NCR. Use the filters to find exactly what you're looking for.</p>
+  </div>
+</div>
+
+<!-- Listings -->
+<section class="section">
+  <div class="container">
+    <div class="listings-layout">
+
+      <!-- Sidebar Filters -->
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Property Type</div>
+          <div class="sidebar-radio">
+            <label><input type="radio" name="type" value="all" checked onchange="applyFilters()"> All Properties</label>
+            <label><input type="radio" name="type" value="residential" onchange="applyFilters()"> 🏠 Residential</label>
+            <label><input type="radio" name="type" value="commercial" onchange="applyFilters()"> 🏢 Commercial</label>
+          </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Location</div>
+          <div class="sidebar-checkbox">
+            <label><input type="checkbox" name="loc" value="gurugram" onchange="applyFilters()"> Gurugram</label>
+            <label><input type="checkbox" name="loc" value="noida" onchange="applyFilters()"> Noida</label>
+            <label><input type="checkbox" name="loc" value="greater-noida" onchange="applyFilters()"> Greater Noida</label>
+            <label><input type="checkbox" name="loc" value="delhi" onchange="applyFilters()"> Delhi</label>
+            <label><input type="checkbox" name="loc" value="south-delhi" onchange="applyFilters()"> South Delhi</label>
+          </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Bedrooms (Residential)</div>
+          <div class="sidebar-radio">
+            <label><input type="radio" name="beds" value="all" checked onchange="applyFilters()"> Any</label>
+            <label><input type="radio" name="beds" value="2" onchange="applyFilters()"> 2 BHK</label>
+            <label><input type="radio" name="beds" value="3" onchange="applyFilters()"> 3 BHK</label>
+            <label><input type="radio" name="beds" value="4" onchange="applyFilters()"> 4+ BHK</label>
+          </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Status</div>
+          <div class="sidebar-radio">
+            <label><input type="radio" name="status" value="all" checked onchange="applyFilters()"> All</label>
+            <label><input type="radio" name="status" value="For Sale" onchange="applyFilters()"> For Sale</label>
+            <label><input type="radio" name="status" value="For Lease" onchange="applyFilters()"> For Lease</label>
+          </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <button class="btn btn--secondary w-full" onclick="resetFilters()" style="width:100%;justify-content:center">Reset Filters</button>
+      </aside>
+
+      <!-- Listings Grid -->
+      <div>
+        <div class="listings-header">
+          <div class="listings-count">Showing <strong id="count">0</strong> properties</div>
+          <select class="sort-select" onchange="applyFilters()">
+            <option value="default">Sort: Featured First</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div class="listings-grid" id="listings-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Listing CTA -->
+    <div style="margin-top:56px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);border-radius:var(--radius-lg);padding:48px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center">
+      <div>
+        <h3 style="color:white;margin-bottom:8px">Have a Property to List?</h3>
+        <p style="color:rgba(255,255,255,0.65);max-width:480px;margin-bottom:0">RealtyCheck connects verified sellers and landlords with serious buyers and tenants across Delhi-NCR. Contact our team to get your property listed.</p>
+      </div>
+      <a href="about.html#contact" class="btn btn--gold btn--lg" style="white-space:nowrap">List Your Property</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Listing Detail Modal -->
+<div class="listing-detail-overlay" id="detail-overlay" onclick="closeDetail(event)">
+  <div class="listing-detail" id="detail-modal">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">RealtyCheck</div>
+        <p class="footer__brand-desc">Premium real estate advisory for Delhi-NCR's residential and commercial markets.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Navigate</div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="market.html">Market Insights</a></li>
+          <li><a href="listings.html">Listings</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Markets</div>
+        <ul class="footer__links">
+          <li><a href="market.html">Gurugram</a></li>
+          <li><a href="market.html">Noida</a></li>
+          <li><a href="market.html">South Delhi</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Contact</div>
+        <ul class="footer__links">
+          <li><a href="mailto:hello@realtycheck.in">hello@realtycheck.in</a></li>
+          <li><a href="tel:+911140001000">+91 11 4000 1000</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer__divider" />
+    <div class="footer__bottom">
+      <span>© 2026 RealtyCheck Advisory Pvt. Ltd. All rights reserved.</span>
+      <span>RERA Registered · Delhi · Haryana · UP</span>
+    </div>
+  </div>
+</footer>
+
+<script src="listings-data.js"></script>
+<script>
+  let filtered = [...LISTINGS];
+  let selectedListing = null;
+
+  function applyFilters() {
+    const type = document.querySelector('input[name="type"]:checked').value;
+    const beds = document.querySelector('input[name="beds"]:checked').value;
+    const status = document.querySelector('input[name="status"]:checked').value;
+    const sort = document.querySelector('.sort-select').value;
+    const locs = Array.from(document.querySelectorAll('input[name="loc"]:checked')).map(el => el.value);
+
+    filtered = LISTINGS.filter(l => {
+      if (type !== 'all' && l.type !== type) return false;
+      if (locs.length && !locs.includes(l.micromarket)) return false;
+      if (status !== 'all' && l.status !== status) return false;
+      if (beds !== 'all' && l.type === 'residential') {
+        const b = parseInt(beds);
+        if (beds === '4' && l.bedrooms < 4) return false;
+        if (beds !== '4' && l.bedrooms !== b) return false;
+      }
+      return true;
+    });
+
+    if (sort === 'price-asc') filtered.sort((a, b) => a.priceRaw - b.priceRaw);
+    if (sort === 'price-desc') filtered.sort((a, b) => b.priceRaw - a.priceRaw);
+    if (sort === 'default') filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+    render();
+  }
+
+  function render() {
+    const grid = document.getElementById('listings-grid');
+    document.getElementById('count').textContent = filtered.length;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="no-results">
+          <div class="no-results__icon">🔍</div>
+          <h3>No properties match your filters</h3>
+          <p>Try adjusting your search criteria or <button onclick="resetFilters()" style="color:var(--navy);background:none;border:none;cursor:pointer;font-weight:600;font-size:inherit">reset all filters</button></p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(l => {
+      const isCommercial = l.type === 'commercial';
+      const badgeClass = isCommercial ? 'property-card__badge--commercial' : '';
+      const icon = isCommercial ? '🏢' : '🏠';
+
+      const statsHtml = isCommercial
+        ? `<div class="property-card__stat"><strong>${l.area}</strong>Area</div>
+           <div class="property-card__stat"><strong>${l.parking ?? 'Flex'}</strong>Parking</div>
+           <div class="property-card__stat"><strong>${l.status}</strong>Status</div>`
+        : `<div class="property-card__stat"><strong>${l.bedrooms} BHK</strong>Config</div>
+           <div class="property-card__stat"><strong>${l.bathrooms}</strong>Baths</div>
+           <div class="property-card__stat"><strong>${l.area}</strong>Area</div>`;
+
+      return `
+        <div class="card property-card" onclick="openDetail(${l.id})">
+          <div class="property-card__image">
+            <div class="property-card__image-placeholder">
+              <span style="font-size:2.5rem">${icon}</span>
+              <span>${l.category}</span>
+            </div>
+            <span class="property-card__badge ${badgeClass}">${l.status}</span>
+            ${l.featured ? '<span class="property-card__badge" style="left:auto;right:12px;background:var(--gold);color:white;">★ Featured</span>' : ''}
+          </div>
+          <div class="property-card__content">
+            <div class="property-card__price">${l.price}</div>
+            <div class="property-card__title">${l.title}</div>
+            <div class="property-card__location"><span>📍</span> ${l.location}</div>
+            <div class="property-card__stats">${statsHtml}</div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function openDetail(id) {
+    selectedListing = LISTINGS.find(l => l.id === id);
+    const l = selectedListing;
+    const isCommercial = l.type === 'commercial';
+    const icon = isCommercial ? '🏢' : '🏠';
+
+    const stats = isCommercial
+      ? `<div class="detail-stat"><div class="detail-stat__val">${l.area}</div><div class="detail-stat__label">Area</div></div>
+         <div class="detail-stat"><div class="detail-stat__val">${l.parking ?? '—'}</div><div class="detail-stat__label">Parking Spots</div></div>
+         <div class="detail-stat"><div class="detail-stat__val">${l.status}</div><div class="detail-stat__label">Listing Type</div></div>`
+      : `<div class="detail-stat"><div class="detail-stat__val">${l.bedrooms} BHK</div><div class="detail-stat__label">Bedrooms</div></div>
+         <div class="detail-stat"><div class="detail-stat__val">${l.bathrooms}</div><div class="detail-stat__label">Bathrooms</div></div>
+         <div class="detail-stat"><div class="detail-stat__val">${l.area}</div><div class="detail-stat__label">Area</div></div>`;
+
+    const highlights = (l.highlights || []).map(h => `<span class="highlight-chip">${h}</span>`).join('');
+
+    document.getElementById('detail-modal').innerHTML = `
+      <div class="listing-detail__header">
+        <div class="listing-detail__img">${icon}</div>
+        <button class="listing-detail__close" onclick="closeDetail()">✕</button>
+      </div>
+      <div class="listing-detail__body">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:8px">
+          <div>
+            <h3 style="margin-bottom:4px">${l.title}</h3>
+            <div style="font-size:0.85rem;color:var(--text-muted)">📍 ${l.location}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:1.6rem;font-weight:700;font-family:'Playfair Display',serif;color:var(--navy)">${l.price}</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">${l.status}</div>
+          </div>
+        </div>
+        <div class="detail-stats">${stats}</div>
+        <div style="font-size:0.9rem;color:var(--text-body);line-height:1.7;margin-bottom:16px">${l.description}</div>
+        <div class="highlights-list">${highlights}</div>
+
+        <div class="enquiry-form">
+          <h4>Enquire About This Property</h4>
+          <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" onsubmit="handleEnquiry(event)">
+            <input type="hidden" name="property_id" value="${l.id}" />
+            <input type="hidden" name="property_title" value="${l.title}" />
+            <input type="hidden" name="property_location" value="${l.location}" />
+            <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+              <input type="text" name="name" class="form-control" placeholder="Your Name" required />
+              <input type="tel" name="phone" class="form-control" placeholder="Phone Number" required />
+            </div>
+            <input type="email" name="email" class="form-control" placeholder="Email Address" required style="margin-bottom:12px" />
+            <textarea name="message" class="form-control" rows="3" placeholder="Any specific requirements or questions?" style="min-height:80px;margin-bottom:16px"></textarea>
+            <button type="submit" class="btn btn--primary w-full" style="width:100%;justify-content:center">Send Enquiry →</button>
+          </form>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:10px;text-align:center">Our advisors typically respond within 2 business hours.</p>
+        </div>
+      </div>`;
+
+    document.getElementById('detail-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function handleEnquiry(e) {
+    e.preventDefault();
+    const form = e.target;
+    form.innerHTML = `<div style="text-align:center;padding:24px"><div style="font-size:2.5rem;margin-bottom:12px">✅</div><h4 style="color:var(--navy);margin-bottom:8px">Enquiry Sent!</h4><p style="font-size:0.88rem;color:var(--text-muted)">Thank you — our advisors will be in touch within 2 business hours.</p></div>`;
+  }
+
+  function closeDetail(e) {
+    if (e && e.target !== document.getElementById('detail-overlay')) return;
+    document.getElementById('detail-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function resetFilters() {
+    document.querySelector('input[name="type"][value="all"]').checked = true;
+    document.querySelector('input[name="beds"][value="all"]').checked = true;
+    document.querySelector('input[name="status"][value="all"]').checked = true;
+    document.querySelectorAll('input[name="loc"]').forEach(el => el.checked = false);
+    document.querySelector('.sort-select').value = 'default';
+    applyFilters();
+  }
+
+  // Keyboard close
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.getElementById('detail-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Initial render
+  applyFilters();
+</script>
+</body>
+</html>

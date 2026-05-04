@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RealtyCheck — Delhi-NCR Real Estate Advisory</title>
+  <meta name="description" content="Premium real estate advisory for Delhi-NCR's residential and commercial markets. Data-driven insights, curated listings, and expert counsel." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Home-specific ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      transition: all var(--transition);
+    }
+    .service-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+    .service-card h4 { font-size: 1.05rem; margin-bottom: 10px; }
+    .service-card p { font-size: 0.88rem; color: var(--text-body); line-height: 1.65; }
+
+    .stats-band {
+      background: var(--navy);
+      padding: 56px 0;
+    }
+    .stats-band .stat-item__value { color: white; }
+    .stats-band .stat-item__label { color: rgba(255,255,255,0.5); }
+    .stats-band .stat-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.12);
+    }
+    .stats-band-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 24px;
+    }
+
+    .featured-listings { padding: 80px 0; }
+
+    .cta-band {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .cta-band h2 { color: white; margin-bottom: 14px; }
+    .cta-band p { color: rgba(255,255,255,0.7); font-size: 1.05rem; margin-bottom: 36px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .cta-band .flex { justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .why-item {
+      padding: 36px 32px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .why-item:nth-child(even) { border-right: none; }
+    .why-item:nth-last-child(-n+2) { border-bottom: none; }
+    .why-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .why-item h4 { margin-bottom: 8px; }
+    .why-item p { font-size: 0.88rem; }
+
+    .market-preview {
+      background: var(--bg-warm);
+      padding: 80px 0;
+    }
+
+    @media (max-width: 768px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-band-inner { flex-wrap: wrap; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-item { border-right: none !important; border-bottom: 1px solid var(--border) !important; }
+      .why-item:last-child { border-bottom: none !important; }
+    }
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <div class="nav__logo-mark">RC</div>
+      <div class="nav__logo-text">
+        RealtyCheck
+        <span class="nav__logo-sub">Real Estate Advisory</span>
+      </div>
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="market.html">Market Insights</a></li>
+      <li><a href="listings.html">Listings</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="about.html#contact" class="btn btn--primary nav__cta">Get in Touch</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero__inner">
+    <div>
+      <div class="hero__eyebrow">
+        <span>●</span> Delhi-NCR Market Intelligence
+      </div>
+      <h1>Your Edge in Delhi-NCR Real Estate</h1>
+      <p class="hero__subtitle">
+        Premium advisory for residential and commercial real estate across Delhi, Gurugram, Noida, and beyond. Data-driven insights, curated listings, and trusted counsel.
+      </p>
+      <div class="hero__actions">
+        <a href="listings.html" class="btn btn--primary btn--lg">Explore Listings</a>
+        <a href="market.html" class="btn btn--secondary btn--lg">Market Insights</a>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__card">
+        <div class="hero__card-label">Avg. Residential Price · Gurugram</div>
+        <div class="hero__card-value">₹12,800 <span style="font-size:1rem;font-weight:500;font-family:'Inter',sans-serif;color:var(--text-muted)">/ sq.ft</span></div>
+        <div class="hero__card-trend">
+          <span class="tag tag--up">▲ 9.2% YoY</span>
+          <span style="font-size:0.78rem;color:var(--text-muted)">Q1 2026</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="hero__card">
+          <div class="hero__card-label">Grade-A Office · Cyber City</div>
+          <div class="hero__card-value" style="font-size:1.15rem">₹185<span style="font-size:0.8rem;font-weight:500;font-family:'Inter',sans-serif;color:var(--text-muted)">/sqft/mo</span></div>
+          <div class="hero__card-sub mt-8"><span class="tag tag--up" style="font-size:0.68rem">▲ 6.5%</span></div>
+        </div>
+        <div class="hero__card">
+          <div class="hero__card-label">Avg. Price · Noida Sec 150</div>
+          <div class="hero__card-value" style="font-size:1.15rem">₹9,400<span style="font-size:0.8rem;font-weight:500;font-family:'Inter',sans-serif;color:var(--text-muted)">/sqft</span></div>
+          <div class="hero__card-sub mt-8"><span class="tag tag--up" style="font-size:0.68rem">▲ 12.1%</span></div>
+        </div>
+      </div>
+      <div class="hero__card" style="background:var(--navy)">
+        <div class="hero__card-label" style="color:rgba(255,255,255,0.5)">Active Listings · Q1 2026</div>
+        <div class="hero__card-value" style="color:white">340+ Properties</div>
+        <div class="hero__card-sub" style="color:rgba(255,255,255,0.45)">Residential &amp; Commercial · Verified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Band -->
+<div class="stats-band">
+  <div class="stats-band-inner container">
+    <div class="stat-item">
+      <div class="stat-item__value">₹2,400 Cr+</div>
+      <div class="stat-item__label">Transactions Advised</div>
+    </div>
+    <div class="stats-band-inner stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-item__value">340+</div>
+      <div class="stat-item__label">Active Listings</div>
+    </div>
+    <div class="stats-band-inner stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-item__value">12</div>
+      <div class="stat-item__label">Micromarkets Covered</div>
+    </div>
+    <div class="stats-band-inner stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-item__value">98%</div>
+      <div class="stat-item__label">Client Satisfaction</div>
+    </div>
+    <div class="stats-band-inner stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-item__value">15 Yrs</div>
+      <div class="stat-item__label">Market Experience</div>
+    </div>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">What We Do</p>
+      <h2>Advisory Services</h2>
+      <p>From investment analysis to transaction management, we offer end-to-end support for buyers, sellers, and investors across Delhi-NCR.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h4>Residential Advisory</h4>
+        <p>Curated property search, valuation, and negotiation support for premium homes across Gurugram, Noida, and Delhi neighbourhoods.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <h4>Commercial Leasing & Sales</h4>
+        <p>End-to-end advisory for office space, retail, and industrial properties. We represent tenants, landlords, buyers, and developers.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h4>Market Research & Intelligence</h4>
+        <p>Granular data on price trends, supply pipelines, and micromarket dynamics to support informed investment decisions.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💼</div>
+        <h4>Investment Advisory</h4>
+        <p>Portfolio strategy, yield analysis, and risk assessment for HNI and institutional investors looking at Delhi-NCR real estate.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📝</div>
+        <h4>Transaction Management</h4>
+        <p>Legal due diligence, documentation, and coordination from offer to registration — ensuring smooth, risk-free closings.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔑</div>
+        <h4>Property Management</h4>
+        <p>Comprehensive management services for landlords: tenant sourcing, rent collection, maintenance oversight, and compliance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Listings -->
+<section class="section section--alt featured-listings">
+  <div class="container">
+    <div class="flex justify-between items-center mb-24" style="margin-bottom:36px;flex-wrap:wrap;gap:16px">
+      <div>
+        <p class="section-label">Handpicked for You</p>
+        <h2 style="margin-bottom:0">Featured Listings</h2>
+      </div>
+      <a href="listings.html" class="btn btn--secondary">View All Listings →</a>
+    </div>
+    <div class="grid-3" id="featured-listings-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Market Preview -->
+<section class="market-preview">
+  <div class="container">
+    <div class="flex justify-between items-center" style="margin-bottom:40px;flex-wrap:wrap;gap:16px">
+      <div>
+        <p class="section-label">Live Data · Q1 2026</p>
+        <h2 style="margin-bottom:0">Key Micromarket Snapshot</h2>
+      </div>
+      <a href="market.html" class="btn btn--secondary">Full Market Report →</a>
+    </div>
+    <div class="grid-4">
+      <div class="market-card">
+        <div class="market-card__header">
+          <div>
+            <div class="market-card__name">Golf Course Road</div>
+            <div class="market-card__sub">Gurugram · Residential</div>
+          </div>
+          <span class="market-card__change market-card__change--up">▲ 9.8%</span>
+        </div>
+        <div class="market-card__stats">
+          <div>
+            <div class="market-card__stat-label">Avg Price</div>
+            <div class="market-card__stat-value">₹15,200/sqft</div>
+          </div>
+          <div>
+            <div class="market-card__stat-label">Inventory</div>
+            <div class="market-card__stat-value">~420 units</div>
+          </div>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card__header">
+          <div>
+            <div class="market-card__name">Sector 150, Noida</div>
+            <div class="market-card__sub">Noida · Residential</div>
+          </div>
+          <span class="market-card__change market-card__change--up">▲ 12.1%</span>
+        </div>
+        <div class="market-card__stats">
+          <div>
+            <div class="market-card__stat-label">Avg Price</div>
+            <div class="market-card__stat-value">₹9,400/sqft</div>
+          </div>
+          <div>
+            <div class="market-card__stat-label">Inventory</div>
+            <div class="market-card__stat-value">~680 units</div>
+          </div>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card__header">
+          <div>
+            <div class="market-card__name">Cyber City</div>
+            <div class="market-card__sub">Gurugram · Commercial</div>
+          </div>
+          <span class="market-card__change market-card__change--up">▲ 6.5%</span>
+        </div>
+        <div class="market-card__stats">
+          <div>
+            <div class="market-card__stat-label">Rent</div>
+            <div class="market-card__stat-value">₹185/sqft/mo</div>
+          </div>
+          <div>
+            <div class="market-card__stat-label">Vacancy</div>
+            <div class="market-card__stat-value">8.2%</div>
+          </div>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card__header">
+          <div>
+            <div class="market-card__name">Aerocity</div>
+            <div class="market-card__sub">Delhi · Commercial</div>
+          </div>
+          <span class="market-card__change market-card__change--up">▲ 11.3%</span>
+        </div>
+        <div class="market-card__stats">
+          <div>
+            <div class="market-card__stat-label">Rent</div>
+            <div class="market-card__stat-value">₹220/sqft/mo</div>
+          </div>
+          <div>
+            <div class="market-card__stat-label">Vacancy</div>
+            <div class="market-card__stat-value">5.1%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why RealtyCheck -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:64px;align-items:center">
+      <div>
+        <p class="section-label">Our Difference</p>
+        <h2>Why Clients Choose RealtyCheck</h2>
+        <p style="margin-top:16px;margin-bottom:32px">We combine deep local knowledge with rigorous data analysis to give you a genuine edge in one of India's most dynamic real estate markets.</p>
+        <a href="about.html" class="btn btn--primary">Meet the Team →</a>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-number">01</div>
+          <h4>Hyper-local Expertise</h4>
+          <p>15+ years of on-the-ground coverage across every major Delhi-NCR micromarket, from Aerocity to Yamuna Expressway.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-number">02</div>
+          <h4>Independent Counsel</h4>
+          <p>We act exclusively in your interest — no developer tie-ups or hidden incentives to skew our recommendations.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-number">03</div>
+          <h4>Data-Driven Decisions</h4>
+          <p>Proprietary transaction data, supply pipeline tracking, and yield modelling for every recommendation we make.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-number">04</div>
+          <h4>End-to-End Support</h4>
+          <p>From the first site visit to registration, our team handles every step so you can focus on what matters.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Band -->
+<div class="cta-band">
+  <div class="container">
+    <h2>Ready to Make Your Move?</h2>
+    <p>Whether you're buying, selling, leasing, or investing — our advisors are ready to guide you through Delhi-NCR's real estate landscape.</p>
+    <div class="flex">
+      <a href="about.html#contact" class="btn btn--gold btn--lg">Schedule a Consultation</a>
+      <a href="listings.html" class="btn btn--secondary btn--lg" style="border-color:rgba(255,255,255,0.4);color:white">Browse Listings</a>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">RealtyCheck</div>
+        <p class="footer__brand-desc">Premium real estate advisory for Delhi-NCR's residential and commercial markets. We combine local expertise with data-driven analysis.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Navigate</div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="market.html">Market Insights</a></li>
+          <li><a href="listings.html">Listings</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Markets</div>
+        <ul class="footer__links">
+          <li><a href="market.html#residential">Gurugram</a></li>
+          <li><a href="market.html#residential">Noida</a></li>
+          <li><a href="market.html#residential">South Delhi</a></li>
+          <li><a href="market.html#commercial">Cyber City</a></li>
+          <li><a href="market.html#commercial">Aerocity</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Contact</div>
+        <ul class="footer__links">
+          <li><a href="mailto:hello@realtycheck.in">hello@realtycheck.in</a></li>
+          <li><a href="tel:+911140001000">+91 11 4000 1000</a></li>
+          <li><a href="#">DLF Cyber City, Gurugram</a></li>
+          <li><a href="#">Connaught Place, Delhi</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer__divider" />
+    <div class="footer__bottom">
+      <span>© 2026 RealtyCheck Advisory Pvt. Ltd. All rights reserved.</span>
+      <span>RERA Registered · Delhi · Haryana · UP</span>
+    </div>
+  </div>
+</footer>
+
+<script src="listings-data.js"></script>
+<script>
+  // Render 3 featured listings on homepage
+  const grid = document.getElementById('featured-listings-grid');
+  const featured = LISTINGS.filter(l => l.featured).slice(0, 3);
+  featured.forEach(l => {
+    grid.innerHTML += renderCard(l);
+  });
+</script>
+</body>
+</html>

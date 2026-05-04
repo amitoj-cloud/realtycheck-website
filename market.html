@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Insights — RealtyCheck Delhi-NCR</title>
+  <meta name="description" content="In-depth market intelligence for Delhi-NCR residential and commercial real estate. Micromarket data, price trends, and supply analysis for Q1 2026." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .market-overview {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
+    .overview-text p { margin-bottom: 16px; font-size: 0.97rem; }
+
+    .overview-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .overview-stat-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+    .overview-stat-card__val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+    .overview-stat-card__label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .micromarket-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .trend-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .trend-table th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    .trend-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-body);
+      vertical-align: middle;
+    }
+    .trend-table tr:last-child td { border-bottom: none; }
+    .trend-table tr:hover td { background: var(--bg-alt); }
+    .trend-table .loc-name { font-weight: 600; color: var(--text-main); }
+
+    .change-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .change-pill--up { background: #D1FAE5; color: #065F46; }
+    .change-pill--down { background: #FEE2E2; color: #991B1B; }
+    .change-pill--flat { background: #EDF2F7; color: #4A5568; }
+
+    .indicator-bar {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+    .indicator-bar h4 { margin-bottom: 20px; font-family: 'Inter', sans-serif; }
+    .indicators {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .indicator {
+      text-align: center;
+      padding: 20px 16px;
+      background: white;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    .indicator__emoji { font-size: 2rem; margin-bottom: 8px; display: block; }
+    .indicator__val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      font-family: 'Playfair Display', serif;
+    }
+    .indicator__label { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+
+    .segment-panel { display: none; }
+    .segment-panel.active { display: block; }
+
+    .supply-section {
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      margin-top: 48px;
+    }
+    .supply-section h3 { margin-bottom: 8px; }
+    .supply-section p { margin-bottom: 24px; font-size: 0.92rem; }
+    .supply-bars { display: flex; flex-direction: column; gap: 16px; }
+    .supply-bar__label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .supply-bar__track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .supply-bar__fill {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--navy);
+      transition: width 0.8s ease;
+    }
+    .supply-bar__fill--gold { background: var(--gold); }
+    .supply-bar__fill--green { background: #276749; }
+
+    .outlook-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .outlook-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+    .outlook-card__icon { font-size: 1.5rem; margin-bottom: 12px; }
+    .outlook-card h4 { margin-bottom: 8px; font-size: 0.95rem; }
+    .outlook-card p { font-size: 0.85rem; color: var(--text-body); }
+
+    .disclaimer {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-top: 48px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 1024px) {
+      .market-overview { grid-template-columns: 1fr; }
+      .micromarket-grid { grid-template-columns: 1fr 1fr; }
+      .indicators { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .micromarket-grid { grid-template-columns: 1fr; }
+      .outlook-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <div class="nav__logo-mark">RC</div>
+      <div class="nav__logo-text">
+        RealtyCheck
+        <span class="nav__logo-sub">Real Estate Advisory</span>
+      </div>
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="market.html" class="active">Market Insights</a></li>
+      <li><a href="listings.html">Listings</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="about.html#contact" class="btn btn--primary nav__cta">Get in Touch</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <p class="section-label">Live Data · Q1 2026</p>
+    <h1>Delhi-NCR Market Intelligence</h1>
+    <p>Comprehensive residential and commercial real estate data across Delhi, Gurugram, Noida, and the extended NCR region. Updated quarterly.</p>
+  </div>
+</div>
+
+<!-- Main Content -->
+<section class="section">
+  <div class="container">
+
+    <!-- Key Indicators -->
+    <div class="indicator-bar">
+      <h4>NCR Market Barometer · Q1 2026</h4>
+      <div class="indicators">
+        <div class="indicator">
+          <span class="indicator__emoji">📈</span>
+          <div class="indicator__val">+10.8%</div>
+          <div class="indicator__label">NCR Avg. Capital Appreciation (YoY)</div>
+        </div>
+        <div class="indicator">
+          <span class="indicator__emoji">🏗️</span>
+          <div class="indicator__val">84,000+</div>
+          <div class="indicator__label">Residential Units Under Construction</div>
+        </div>
+        <div class="indicator">
+          <span class="indicator__emoji">🏢</span>
+          <div class="indicator__val">7.4%</div>
+          <div class="indicator__label">Grade-A Office Vacancy Rate</div>
+        </div>
+        <div class="indicator">
+          <span class="indicator__emoji">💰</span>
+          <div class="indicator__val">₹1,820 Cr</div>
+          <div class="indicator__label">Institutional RE Investment · Q1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Segment Toggle -->
+    <div class="tab-toggle" id="segment-toggle">
+      <button class="tab-btn active" onclick="switchSegment('residential', this)">🏠 Residential</button>
+      <button class="tab-btn" onclick="switchSegment('commercial', this)">🏢 Commercial</button>
+    </div>
+
+    <!-- RESIDENTIAL PANEL -->
+    <div class="segment-panel active" id="panel-residential">
+
+      <div class="market-overview">
+        <div class="overview-text">
+          <p class="section-label">Residential Overview</p>
+          <h2 id="residential" style="margin-bottom:16px">Residential Market</h2>
+          <p>The Delhi-NCR residential market has seen robust price appreciation through 2025–26, driven by improved infrastructure connectivity, rising end-user demand, and limited new supply in premium segments. Golf Course Road and DLF Phase 5 in Gurugram continue to command the highest per sq.ft values, while Noida Expressway corridors are the fastest-appreciating markets in the NCR.</p>
+          <p>Key demand drivers include RRTS corridor development, new metro extensions, and a steady influx of IT and BFSI sector professionals into the NCR. Luxury and ultra-luxury segments (₹5 Cr+) have seen particularly strong momentum, with developers launching limited-edition high-ticket projects meeting strong pre-launch demand.</p>
+          <p>Affordable and mid-range segments in Greater Noida West and Yamuna Expressway offer compelling value-for-money propositions, with well-established social infrastructure and improving connectivity.</p>
+        </div>
+        <div class="overview-stats">
+          <div class="overview-stat-card">
+            <div class="overview-stat-card__val">₹11,200</div>
+            <div class="overview-stat-card__label">Avg NCR Residential Price (sqft)</div>
+          </div>
+          <div class="overview-stat-card">
+            <div class="overview-stat-card__val">+10.8% YoY</div>
+            <div class="overview-stat-card__label">Capital Appreciation · NCR Avg</div>
+          </div>
+          <div class="overview-stat-card">
+            <div class="overview-stat-card__val">4.2%</div>
+            <div class="overview-stat-card__label">Avg Gross Rental Yield</div>
+          </div>
+          <div class="overview-stat-card">
+            <div class="overview-stat-card__val">14 Months</div>
+            <div class="overview-stat-card__label">Avg Time to Sell (Luxury)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Micromarket Cards -->
+      <h3 style="margin-bottom:24px">Residential Micromarkets</h3>
+      <div class="micromarket-grid">
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">Golf Course Road</div>
+              <div class="market-card__sub">Gurugram · Ultra-Premium</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 9.8%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Avg Price</div><div class="market-card__stat-value">₹15,200/sqft</div></div>
+            <div><div class="market-card__stat-label">Range</div><div class="market-card__stat-value">₹13K–19K</div></div>
+            <div><div class="market-card__stat-label">Inventory</div><div class="market-card__stat-value">~420 units</div></div>
+            <div><div class="market-card__stat-label">Rental Yield</div><div class="market-card__stat-value">2.8%</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">DLF Phase 4 & 5</div>
+              <div class="market-card__sub">Gurugram · Premium</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 8.2%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Avg Price</div><div class="market-card__stat-value">₹13,800/sqft</div></div>
+            <div><div class="market-card__stat-label">Range</div><div class="market-card__stat-value">₹11K–17K</div></div>
+            <div><div class="market-card__stat-label">Inventory</div><div class="market-card__stat-value">~290 units</div></div>
+            <div><div class="market-card__stat-label">Rental Yield</div><div class="market-card__stat-value">3.1%</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">Dwarka Expressway</div>
+              <div class="market-card__sub">Gurugram · Mid-Premium</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 14.2%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Avg Price</div><div class="market-card__stat-value">₹10,400/sqft</div></div>
+            <div><div class="market-card__stat-label">Range</div><div class="market-card__stat-value">₹8.5K–13K</div></div>
+            <div><div class="market-card__stat-label">Inventory</div><div class="market-card__stat-value">~1,200 units</div></div>
+            <div><div class="market-card__stat-label">Rental Yield</div><div class="market-card__stat-value">3.8%</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">Sector 150, Noida</div>
+              <div class="market-card__sub">Noida · Premium</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 12.1%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Avg Price</div><div class="market-card__stat-value">₹9,400/sqft</div></div>
+            <div><div class="market-card__stat-label">Range</div><div class="market-card__stat-value">₹8K–11.5K</div></div>
+            <div><div class="market-card__stat-label">Inventory</div><div class="market-card__stat-value">~680 units</div></div>
+            <div><div class="market-card__stat-label">Rental Yield</div><div class="market-card__stat-value">4.2%</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">Noida Expressway (Secs 128–137)</div>
+              <div class="market-card__sub">Noida · Mid-Segment</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 10.5%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Avg Price</div><div class="market-card__stat-value">₹8,100/sqft</div></div>
+            <div><div class="market-card__stat-label">Range</div><div class="market-card__stat-value">₹6.5K–10K</div></div>
+            <div><div class="market-card__stat-label">Inventory</div><div class="market-card__stat-value">~940 units</div></div>
+            <div><div class="market-card__stat-label">Rental Yield</div><div class="market-card__stat-value">4.5%</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">Greater Noida West</div>
+              <div class="market-card__sub">Greater Noida · Affordable</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 8.9%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Avg Price</div><div class="market-card__stat-value">₹5,800/sqft</div></div>
+            <div><div class="market-card__stat-label">Range</div><div class="market-card__stat-value">₹4.8K–7K</div></div>
+            <div><div class="market-card__stat-label">Inventory</div><div class="market-card__stat-value">~2,100 units</div></div>
+            <div><div class="market-card__stat-label">Rental Yield</div><div class="market-card__stat-value">5.1%</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">South Delhi (GK, DS, VV)</div>
+              <div class="market-card__sub">Delhi · Established Premium</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 7.4%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Avg Price</div><div class="market-card__stat-value">₹18,500/sqft</div></div>
+            <div><div class="market-card__stat-label">Range</div><div class="market-card__stat-value">₹15K–28K</div></div>
+            <div><div class="market-card__stat-label">Inventory</div><div class="market-card__stat-value">~180 units</div></div>
+            <div><div class="market-card__stat-label">Rental Yield</div><div class="market-card__stat-value">2.4%</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">Yamuna Expressway</div>
+              <div class="market-card__sub">Greater Noida · Value</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 11.8%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Avg Price</div><div class="market-card__stat-value">₹4,200/sqft</div></div>
+            <div><div class="market-card__stat-label">Range</div><div class="market-card__stat-value">₹3.5K–5.5K</div></div>
+            <div><div class="market-card__stat-label">Inventory</div><div class="market-card__stat-value">~3,400 units</div></div>
+            <div><div class="market-card__stat-label">Rental Yield</div><div class="market-card__stat-value">5.8%</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">New Gurugram (Secs 76–95)</div>
+              <div class="market-card__sub">Gurugram · Emerging Premium</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 13.4%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Avg Price</div><div class="market-card__stat-value">₹9,100/sqft</div></div>
+            <div><div class="market-card__stat-label">Range</div><div class="market-card__stat-value">₹7.5K–12K</div></div>
+            <div><div class="market-card__stat-label">Inventory</div><div class="market-card__stat-value">~1,600 units</div></div>
+            <div><div class="market-card__stat-label">Rental Yield</div><div class="market-card__stat-value">4.0%</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Residential Trends Table -->
+      <h3 style="margin-top:48px;margin-bottom:20px">Quarterly Price Trend</h3>
+      <div style="border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;">
+        <table class="trend-table">
+          <thead>
+            <tr>
+              <th>Micromarket</th>
+              <th>Q1 2025</th>
+              <th>Q2 2025</th>
+              <th>Q3 2025</th>
+              <th>Q4 2025</th>
+              <th>Q1 2026</th>
+              <th>YoY Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="loc-name">Golf Course Road</td><td>₹13,840</td><td>₹14,200</td><td>₹14,600</td><td>₹14,900</td><td>₹15,200</td><td><span class="change-pill change-pill--up">+9.8%</span></td></tr>
+            <tr><td class="loc-name">DLF Phase 4 & 5</td><td>₹12,750</td><td>₹13,100</td><td>₹13,400</td><td>₹13,600</td><td>₹13,800</td><td><span class="change-pill change-pill--up">+8.2%</span></td></tr>
+            <tr><td class="loc-name">Dwarka Expressway</td><td>₹9,110</td><td>₹9,480</td><td>₹9,900</td><td>₹10,200</td><td>₹10,400</td><td><span class="change-pill change-pill--up">+14.2%</span></td></tr>
+            <tr><td class="loc-name">Sector 150, Noida</td><td>₹8,380</td><td>₹8,700</td><td>₹9,000</td><td>₹9,200</td><td>₹9,400</td><td><span class="change-pill change-pill--up">+12.1%</span></td></tr>
+            <tr><td class="loc-name">Noida Expressway</td><td>₹7,330</td><td>₹7,600</td><td>₹7,850</td><td>₹8,000</td><td>₹8,100</td><td><span class="change-pill change-pill--up">+10.5%</span></td></tr>
+            <tr><td class="loc-name">Greater Noida West</td><td>₹5,325</td><td>₹5,500</td><td>₹5,650</td><td>₹5,750</td><td>₹5,800</td><td><span class="change-pill change-pill--up">+8.9%</span></td></tr>
+            <tr><td class="loc-name">South Delhi</td><td>₹17,225</td><td>₹17,600</td><td>₹18,000</td><td>₹18,250</td><td>₹18,500</td><td><span class="change-pill change-pill--up">+7.4%</span></td></tr>
+            <tr><td class="loc-name">New Gurugram</td><td>₹8,025</td><td>₹8,400</td><td>₹8,700</td><td>₹8,950</td><td>₹9,100</td><td><span class="change-pill change-pill--up">+13.4%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Supply Pipeline -->
+      <div class="supply-section">
+        <h3>Residential Supply Pipeline · 2026–27</h3>
+        <p>New project launches and completions expected across NCR micromarkets over the next 18 months.</p>
+        <div class="supply-bars">
+          <div>
+            <div class="supply-bar__label"><span>New Gurugram (Secs 76–95)</span><span>8,400 units</span></div>
+            <div class="supply-bar__track"><div class="supply-bar__fill" style="width:82%"></div></div>
+          </div>
+          <div>
+            <div class="supply-bar__label"><span>Yamuna Expressway</span><span>7,200 units</span></div>
+            <div class="supply-bar__track"><div class="supply-bar__fill" style="width:70%"></div></div>
+          </div>
+          <div>
+            <div class="supply-bar__label"><span>Greater Noida West</span><span>6,800 units</span></div>
+            <div class="supply-bar__track"><div class="supply-bar__fill supply-bar__fill--gold" style="width:66%"></div></div>
+          </div>
+          <div>
+            <div class="supply-bar__label"><span>Dwarka Expressway</span><span>4,100 units</span></div>
+            <div class="supply-bar__track"><div class="supply-bar__fill supply-bar__fill--gold" style="width:40%"></div></div>
+          </div>
+          <div>
+            <div class="supply-bar__label"><span>Noida Expressway</span><span>3,600 units</span></div>
+            <div class="supply-bar__track"><div class="supply-bar__fill supply-bar__fill--green" style="width:35%"></div></div>
+          </div>
+          <div>
+            <div class="supply-bar__label"><span>Golf Course Road</span><span>820 units</span></div>
+            <div class="supply-bar__track"><div class="supply-bar__fill supply-bar__fill--green" style="width:8%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end residential panel -->
+
+    <!-- COMMERCIAL PANEL -->
+    <div class="segment-panel" id="panel-commercial">
+
+      <div class="market-overview">
+        <div class="overview-text">
+          <p class="section-label">Commercial Overview</p>
+          <h2 id="commercial" style="margin-bottom:16px">Commercial Market</h2>
+          <p>The NCR commercial market continues to attract strong occupier demand from technology, BFSI, consulting, and flex operators. Gurugram's Cyber City and Golf Course Extension Road remain India's most sought-after office markets outside Mumbai. Aerocity in Delhi has emerged as a premium business district commanding premium rents, driven by airport connectivity and top hotel clusters.</p>
+          <p>Flex and managed office space has grown significantly, now accounting for over 22% of total office absorption in NCR. This trend is expected to continue as companies seek agility in their real estate strategies. Noida's IT corridor (Sectors 62, 63, 125, 132) offers compelling value for technology occupiers.</p>
+          <p>Retail real estate is rebounding, with high-street locations in Connaught Place, Khan Market, and South Delhi maintaining record rents. Organised retail in Grade-A malls in Gurugram and Noida is also seeing healthy occupancy and rental growth.</p>
+        </div>
+        <div class="overview-stats">
+          <div class="overview-stat-card">
+            <div class="overview-stat-card__val">7.4%</div>
+            <div class="overview-stat-card__label">Grade-A Office Vacancy Rate · NCR</div>
+          </div>
+          <div class="overview-stat-card">
+            <div class="overview-stat-card__val">11.8M sqft</div>
+            <div class="overview-stat-card__label">Grade-A Stock Under Construction</div>
+          </div>
+          <div class="overview-stat-card">
+            <div class="overview-stat-card__val">₹145/sqft/mo</div>
+            <div class="overview-stat-card__label">NCR Avg Office Rent</div>
+          </div>
+          <div class="overview-stat-card">
+            <div class="overview-stat-card__val">+8.2% YoY</div>
+            <div class="overview-stat-card__label">Avg Office Rental Growth</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Commercial Micromarket Cards -->
+      <h3 style="margin-bottom:24px">Commercial Micromarkets</h3>
+      <div class="micromarket-grid">
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">Cyber City</div>
+              <div class="market-card__sub">Gurugram · Grade-A Office</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 6.5%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Rent</div><div class="market-card__stat-value">₹185/sqft/mo</div></div>
+            <div><div class="market-card__stat-label">Vacancy</div><div class="market-card__stat-value">8.2%</div></div>
+            <div><div class="market-card__stat-label">Total Stock</div><div class="market-card__stat-value">~42M sqft</div></div>
+            <div><div class="market-card__stat-label">Absorption</div><div class="market-card__stat-value">Strong</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">Golf Course Ext. Road</div>
+              <div class="market-card__sub">Gurugram · Premium Office</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 9.1%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Rent</div><div class="market-card__stat-value">₹155/sqft/mo</div></div>
+            <div><div class="market-card__stat-label">Vacancy</div><div class="market-card__stat-value">10.4%</div></div>
+            <div><div class="market-card__stat-label">Total Stock</div><div class="market-card__stat-value">~18M sqft</div></div>
+            <div><div class="market-card__stat-label">Absorption</div><div class="market-card__stat-value">Healthy</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">Aerocity</div>
+              <div class="market-card__sub">Delhi · Premium CBD</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 11.3%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Rent</div><div class="market-card__stat-value">₹220/sqft/mo</div></div>
+            <div><div class="market-card__stat-label">Vacancy</div><div class="market-card__stat-value">5.1%</div></div>
+            <div><div class="market-card__stat-label">Total Stock</div><div class="market-card__stat-value">~9M sqft</div></div>
+            <div><div class="market-card__stat-label">Absorption</div><div class="market-card__stat-value">Very Strong</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">Connaught Place</div>
+              <div class="market-card__sub">Delhi · CBD</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 5.8%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Office Rent</div><div class="market-card__stat-value">₹280/sqft/mo</div></div>
+            <div><div class="market-card__stat-label">Retail Rent</div><div class="market-card__stat-value">₹500/sqft/mo</div></div>
+            <div><div class="market-card__stat-label">Vacancy</div><div class="market-card__stat-value">6.8%</div></div>
+            <div><div class="market-card__stat-label">Segment</div><div class="market-card__stat-value">Mixed Use</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">Noida Expressway (Secs 62–132)</div>
+              <div class="market-card__sub">Noida · IT/ITeS</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 7.2%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Rent</div><div class="market-card__stat-value">₹70/sqft/mo</div></div>
+            <div><div class="market-card__stat-label">Vacancy</div><div class="market-card__stat-value">12.1%</div></div>
+            <div><div class="market-card__stat-label">Total Stock</div><div class="market-card__stat-value">~22M sqft</div></div>
+            <div><div class="market-card__stat-label">Absorption</div><div class="market-card__stat-value">Moderate</div></div>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="market-card__header">
+            <div>
+              <div class="market-card__name">Manesar / NH-48</div>
+              <div class="market-card__sub">Gurugram · Logistics / Industrial</div>
+            </div>
+            <span class="market-card__change market-card__change--up">▲ 8.4%</span>
+          </div>
+          <div class="market-card__stats">
+            <div><div class="market-card__stat-label">Warehouse Rent</div><div class="market-card__stat-value">₹32/sqft/mo</div></div>
+            <div><div class="market-card__stat-label">Vacancy</div><div class="market-card__stat-value">4.8%</div></div>
+            <div><div class="market-card__stat-label">Total Stock</div><div class="market-card__stat-value">~28M sqft</div></div>
+            <div><div class="market-card__stat-label">Demand</div><div class="market-card__stat-value">Strong</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Commercial Trends Table -->
+      <h3 style="margin-top:48px;margin-bottom:20px">Office Rental Trend (₹/sqft/month)</h3>
+      <div style="border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;">
+        <table class="trend-table">
+          <thead>
+            <tr>
+              <th>Micromarket</th>
+              <th>Q1 2025</th>
+              <th>Q2 2025</th>
+              <th>Q3 2025</th>
+              <th>Q4 2025</th>
+              <th>Q1 2026</th>
+              <th>YoY Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="loc-name">Cyber City, Gurugram</td><td>₹174</td><td>₹178</td><td>₹181</td><td>₹183</td><td>₹185</td><td><span class="change-pill change-pill--up">+6.5%</span></td></tr>
+            <tr><td class="loc-name">Golf Course Ext. Road</td><td>₹142</td><td>₹146</td><td>₹150</td><td>₹153</td><td>₹155</td><td><span class="change-pill change-pill--up">+9.1%</span></td></tr>
+            <tr><td class="loc-name">Aerocity, Delhi</td><td>₹197</td><td>₹205</td><td>₹213</td><td>₹218</td><td>₹220</td><td><span class="change-pill change-pill--up">+11.3%</span></td></tr>
+            <tr><td class="loc-name">Connaught Place</td><td>₹265</td><td>₹270</td><td>₹275</td><td>₹278</td><td>₹280</td><td><span class="change-pill change-pill--up">+5.8%</span></td></tr>
+            <tr><td class="loc-name">Noida Expressway</td><td>₹65</td><td>₹67</td><td>₹68</td><td>₹69</td><td>₹70</td><td><span class="change-pill change-pill--up">+7.2%</span></td></tr>
+            <tr><td class="loc-name">Nehru Place</td><td>₹148</td><td>₹151</td><td>₹153</td><td>₹155</td><td>₹156</td><td><span class="change-pill change-pill--up">+5.4%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Demand Outlook -->
+      <div class="supply-section">
+        <h3>Commercial Demand Outlook · 2026</h3>
+        <p>Sector-wise share of projected office leasing activity in NCR for the remainder of 2026.</p>
+        <div class="supply-bars">
+          <div>
+            <div class="supply-bar__label"><span>Technology & IT/ITeS</span><span>38%</span></div>
+            <div class="supply-bar__track"><div class="supply-bar__fill" style="width:38%"></div></div>
+          </div>
+          <div>
+            <div class="supply-bar__label"><span>BFSI & Consulting</span><span>24%</span></div>
+            <div class="supply-bar__track"><div class="supply-bar__fill supply-bar__fill--gold" style="width:24%"></div></div>
+          </div>
+          <div>
+            <div class="supply-bar__label"><span>Flex / Co-working</span><span>22%</span></div>
+            <div class="supply-bar__track"><div class="supply-bar__fill supply-bar__fill--gold" style="width:22%"></div></div>
+          </div>
+          <div>
+            <div class="supply-bar__label"><span>Manufacturing / Engineering</span><span>10%</span></div>
+            <div class="supply-bar__track"><div class="supply-bar__fill supply-bar__fill--green" style="width:10%"></div></div>
+          </div>
+          <div>
+            <div class="supply-bar__label"><span>Other Sectors</span><span>6%</span></div>
+            <div class="supply-bar__track"><div class="supply-bar__fill supply-bar__fill--green" style="width:6%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end commercial panel -->
+
+    <!-- Outlook Section (common) -->
+    <div style="margin-top:56px">
+      <p class="section-label">Looking Ahead</p>
+      <h2 style="margin-bottom:8px">Market Outlook · H2 2026</h2>
+      <p style="margin-bottom:0;color:var(--text-body)">Key catalysts and risks shaping the Delhi-NCR real estate landscape over the next 12 months.</p>
+      <div class="outlook-grid">
+        <div class="outlook-card">
+          <div class="outlook-card__icon">🚇</div>
+          <h4>RRTS & Metro Expansion</h4>
+          <p>The Delhi-Meerut RRTS Phase 1 and new metro corridors will unlock significant value in currently underserved micromarkets, particularly along the Gurugram–Faridabad and Greater Noida corridors.</p>
+        </div>
+        <div class="outlook-card">
+          <div class="outlook-card__icon">🏗️</div>
+          <h4>Luxury Supply Constraint</h4>
+          <p>Premium and ultra-luxury segments continue to face supply constraints in well-established locations. This structural undersupply is expected to keep prices firm in Golf Course Road, South Delhi, and Aerocity.</p>
+        </div>
+        <div class="outlook-card">
+          <div class="outlook-card__icon">💻</div>
+          <h4>Tech Sector Demand</h4>
+          <p>India's technology sector remains on a strong hiring trajectory, sustaining demand for both commercial office space and mid-to-premium residential in Gurugram and Noida tech corridors.</p>
+        </div>
+        <div class="outlook-card">
+          <div class="outlook-card__icon">⚠️</div>
+          <h4>Interest Rate Watch</h4>
+          <p>Residential affordability remains sensitive to home loan rates. While current rates are accommodative, any material increase could moderate demand in the ₹75L–₹2Cr mid-segment.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      <span style="flex-shrink:0;font-size:1rem">ℹ️</span>
+      <span>Data sourced from RealtyCheck proprietary transaction database, ANAROCK, JLL India, and Knight Frank India research. All figures are indicative and subject to revision. Past performance is not indicative of future results. For investment decisions, please consult our advisory team. Q1 2026 data as of March 2026.</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">RealtyCheck</div>
+        <p class="footer__brand-desc">Premium real estate advisory for Delhi-NCR's residential and commercial markets.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Navigate</div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="market.html">Market Insights</a></li>
+          <li><a href="listings.html">Listings</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Markets</div>
+        <ul class="footer__links">
+          <li><a href="#residential">Residential</a></li>
+          <li><a href="#commercial">Commercial</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Contact</div>
+        <ul class="footer__links">
+          <li><a href="mailto:hello@realtycheck.in">hello@realtycheck.in</a></li>
+          <li><a href="tel:+911140001000">+91 11 4000 1000</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer__divider" />
+    <div class="footer__bottom">
+      <span>© 2026 RealtyCheck Advisory Pvt. Ltd. All rights reserved.</span>
+      <span>RERA Registered · Delhi · Haryana · UP</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function switchSegment(segment, btn) {
+    document.querySelectorAll('.segment-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + segment).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>

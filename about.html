@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About & Contact — RealtyCheck Delhi-NCR</title>
+  <meta name="description" content="Meet the RealtyCheck team. Premium real estate advisory experts covering the Delhi-NCR market for over 15 years." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .about-hero {
+      background: linear-gradient(160deg, var(--bg-warm) 0%, var(--bg-alt) 100%);
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-hero__inner {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .team-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: all var(--transition);
+      text-align: center;
+    }
+
+    .team-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+    .team-card__avatar {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, #E8EDF5, #D4DCE8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .team-card__body { padding: 20px 16px 24px; }
+    .team-card__name { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; font-family: 'Inter', sans-serif; }
+    .team-card__role { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .team-card__bio { font-size: 0.82rem; color: var(--text-body); line-height: 1.6; }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .value-card {
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: white;
+    }
+
+    .value-card__icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+    .value-card h4 { margin-bottom: 8px; font-size: 1rem; }
+    .value-card p { font-size: 0.85rem; color: var(--text-body); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      color: white;
+      height: fit-content;
+    }
+
+    .contact-info-card h3 { color: white; margin-bottom: 8px; }
+    .contact-info-card > p { color: rgba(255,255,255,0.65); font-size: 0.92rem; margin-bottom: 32px; }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .contact-item:last-child { margin-bottom: 0; }
+
+    .contact-item__icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item__label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 4px;
+    }
+
+    .contact-item__value {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+    }
+
+    .contact-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      margin: 24px 0;
+    }
+
+    .office-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .contact-form-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .form-success {
+      text-align: center;
+      padding: 32px;
+    }
+
+    .form-success__icon { font-size: 3rem; margin-bottom: 16px; }
+    .form-success h3 { margin-bottom: 8px; }
+    .form-success p { font-size: 0.9rem; color: var(--text-muted); }
+
+    .rera-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-body);
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+
+    .press-logos {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .press-logo {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate-light);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border: 1.5px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+    }
+
+    @media (max-width: 1024px) {
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .about-hero__inner { grid-template-columns: 1fr; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <div class="nav__logo-mark">RC</div>
+      <div class="nav__logo-text">
+        RealtyCheck
+        <span class="nav__logo-sub">Real Estate Advisory</span>
+      </div>
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="market.html">Market Insights</a></li>
+      <li><a href="listings.html">Listings</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="about.html#contact" class="btn btn--primary nav__cta">Get in Touch</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- About Hero -->
+<div class="about-hero">
+  <div class="container">
+    <div class="about-hero__inner">
+      <div>
+        <p class="section-label">Who We Are</p>
+        <h1 style="margin-bottom:20px">Delhi-NCR's Trusted Real Estate Advisors</h1>
+        <p style="font-size:1.05rem;color:var(--text-body);margin-bottom:24px">RealtyCheck was founded in 2012 with a simple conviction: that real estate advisory in India deserved the same rigour, transparency, and client-first approach as the best advisory firms globally.</p>
+        <p style="font-size:0.95rem;color:var(--text-body);margin-bottom:32px">Over 15 years, we have advised over ₹2,400 Cr in transactions across residential, commercial, and industrial real estate in Delhi, Gurugram, Noida, and the extended NCR region. We work exclusively on the buy-side, tenant-side, or independently — never on behalf of developers — which means our advice is always aligned with your interests.</p>
+        <div>
+          <span class="rera-badge">✓ RERA Registered · Delhi</span>
+          <span class="rera-badge">✓ RERA Registered · Haryana</span>
+          <span class="rera-badge">✓ RERA Registered · UP</span>
+        </div>
+      </div>
+      <div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-md);padding:24px;text-align:center">
+            <div style="font-size:2rem;font-weight:700;font-family:'Playfair Display',serif;color:var(--navy)">2012</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:600">Founded</div>
+          </div>
+          <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-md);padding:24px;text-align:center">
+            <div style="font-size:2rem;font-weight:700;font-family:'Playfair Display',serif;color:var(--navy)">38</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:600">Team Members</div>
+          </div>
+          <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-md);padding:24px;text-align:center">
+            <div style="font-size:2rem;font-weight:700;font-family:'Playfair Display',serif;color:var(--navy)">1,800+</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:600">Transactions Closed</div>
+          </div>
+          <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-md);padding:24px;text-align:center">
+            <div style="font-size:2rem;font-weight:700;font-family:'Playfair Display',serif;color:var(--navy)">3</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:600">Offices in NCR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Team Section -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Our People</p>
+      <h2>Meet the Leadership Team</h2>
+      <p>Our advisors bring together decades of experience in residential advisory, commercial leasing, investment banking, and urban planning.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-card__avatar">👤</div>
+        <div class="team-card__body">
+          <div class="team-card__name">Amit Arya</div>
+          <div class="team-card__role">Founder & Managing Director</div>
+          <p class="team-card__bio">15+ years in NCR real estate. Specialises in ultra-luxury residential and commercial investment.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card__avatar">👤</div>
+        <div class="team-card__body">
+          <div class="team-card__name">Varun Sharma Sharma</div>
+          <div class="team-card__role">Head of Commercial Advisory</div>
+          <p class="team-card__bio">12 years advising Fortune 500 companies on office leasing across Cyber City, Aerocity, and Noida. Expert in flex and managed office solutions.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card__avatar">👤</div>
+        <div class="team-card__body">
+          <div class="team-card__name">Mridul Khanna</div>
+          <div class="team-card__role">Head of Residential</div>
+          <p class="team-card__bio">Specialises in premium and luxury residential across South Delhi, Golf Course Road, and DLF developments. 200+ transactions in the ₹3Cr+ segment.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card__avatar">👤</div>
+        <div class="team-card__body">
+          <div class="team-card__name">Neha Jain</div>
+          <div class="team-card__role">Head of Research & Analytics</div>
+          <p class="team-card__bio">MBA from IIM Lucknow. Manages RealtyCheck's proprietary transaction database and produces quarterly market intelligence reports.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card__avatar">👤</div>
+        <div class="team-card__body">
+          <div class="team-card__name">Vikram Singh</div>
+          <div class="team-card__role">Investment Advisory</div>
+          <p class="team-card__bio">Former investment banking analyst. Advises HNI and family office clients on portfolio strategy, yield optimisation, and real estate asset management.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card__avatar">👤</div>
+        <div class="team-card__body">
+          <div class="team-card__name">Anjlika Poddar </div>
+          <div class="team-card__role">Head of Transaction Management</div>
+          <p class="team-card__bio">Legal background with LLB from Delhi University. Leads due diligence, documentation, and end-to-end transaction coordination for all mandates.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">What Drives Us</p>
+      <h2>Our Values</h2>
+      <p>The principles that guide every piece of advice we give and every decision we make on behalf of our clients.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <span class="value-card__icon">🤝</span>
+        <h4>Client First</h4>
+        <p>We work exclusively for our clients — never for developers, landlords, or financial institutions. This independence is non-negotiable and fundamental to who we are.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__icon">📊</span>
+        <h4>Data Integrity</h4>
+        <p>Every recommendation is backed by primary transaction data, not hearsay or market sentiment. We invest heavily in research because good decisions need good data.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__icon">🔬</span>
+        <h4>Rigorous Analysis</h4>
+        <p>We apply investment-grade analytical rigour to every mandate, whether it's a first-time buyer or an institutional investor looking at a ₹100 Cr portfolio.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__icon">💬</span>
+        <h4>Transparent Communication</h4>
+        <p>We tell clients what they need to hear, not what they want to hear. Honest, clear communication — even when it's difficult — builds lasting trust.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__icon">🌆</span>
+        <h4>Deep Local Knowledge</h4>
+        <p>Our team has walked every lane of Golf Course Road, every sector of Noida, and every colony of South Delhi. This ground-level knowledge is irreplaceable.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__icon">🔒</span>
+        <h4>Confidentiality</h4>
+        <p>We treat every client mandate with the utmost discretion. Our clients' identities, requirements, and financial details are never disclosed without explicit consent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Press / Recognition -->
+<section class="section">
+  <div class="container text-center">
+    <p class="section-label" style="text-align:center">Recognition</p>
+    <h2 style="margin-bottom:12px">As Featured In</h2>
+    <p style="color:var(--text-muted);margin-bottom:0">Our research and advisors have been cited by India's leading business and real estate publications.</p>
+    <div class="press-logos" style="justify-content:center">
+      <span class="press-logo">Economic Times</span>
+      <span class="press-logo">Mint</span>
+      <span class="press-logo">Business Standard</span>
+      <span class="press-logo">NDTV Profit</span>
+      <span class="press-logo">Financial Express</span>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section section--alt" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Get in Touch</p>
+      <h2>Contact Us</h2>
+      <p>Whether you're buying, selling, leasing, or simply exploring the market — our advisors are ready to help. No obligation, no pressure.</p>
+    </div>
+    <div class="contact-layout">
+
+      <!-- Contact Info -->
+      <div class="contact-info-card">
+        <h3>Talk to an Advisor</h3>
+        <p>Reach us directly or fill in the form and we'll be in touch within 2 business hours.</p>
+
+        <div class="contact-item">
+          <div class="contact-item__icon">📞</div>
+          <div>
+            <div class="contact-item__label">Phone</div>
+            <div class="contact-item__value">+91 96676 67113</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item__icon">✉️</div>
+          <div>
+            <div class="contact-item__label">Email</div>
+            <div class="contact-item__value">enquiries@realty-check.in</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item__icon">🕐</div>
+          <div>
+            <div class="contact-item__label">Office Hours</div>
+            <div class="contact-item__value">Mon–Sat, 9am – 7pm</div>
+          </div>
+        </div>
+
+        <div class="contact-divider"></div>
+
+        <div class="office-label">Gurugram Office (HQ)</div>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.85rem;margin-bottom:20px">Level 3, AIPL Masterpiece, Sector 254, Gurugram — 122021</p>
+
+        </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-card">
+        <h3 style="margin-bottom:6px">Send Us a Message</h3>
+        <p style="margin-bottom:28px;font-size:0.9rem">Tell us about your requirement and we'll connect you with the right advisor.</p>
+
+        <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Full Name *</label>
+              <input type="text" id="contact-name" name="name" class="form-control" placeholder="Arjun Verma" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-phone">Phone Number *</label>
+              <input type="tel" id="contact-phone" name="phone" class="form-control" placeholder="+91 98100 00000" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email Address *</label>
+            <input type="email" id="contact-email" name="email" class="form-control" placeholder="arjun@example.com" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-service">I'm Looking For</label>
+              <select id="contact-service" name="service" class="form-control">
+                <option value="">— Select —</option>
+                <option>Buying a Residential Property</option>
+                <option>Selling a Residential Property</option>
+                <option>Leasing / Renting Residential</option>
+                <option>Office Space Leasing</option>
+                <option>Commercial Property Sale</option>
+                <option>Investment Advisory</option>
+                <option>Market Research / Report</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contact-budget">Budget / Size</label>
+              <input type="text" id="contact-budget" name="budget" class="form-control" placeholder="e.g. ₹3–5 Cr / 5,000 sqft" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contact-location">Preferred Location(s)</label>
+            <input type="text" id="contact-location" name="location" class="form-control" placeholder="e.g. Golf Course Road, Sector 150 Noida" />
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" class="form-control" rows="4" placeholder="Tell us more about your requirement — timeline, specific needs, or any questions you have."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center;padding:14px">Send Message →</button>
+          <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:12px">We typically respond within 2 business hours. Your information is kept strictly confidential.</p>
+        </form>
+        <div class="form-success hidden" id="form-success">
+          <div class="form-success__icon">✅</div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out. One of our advisors will contact you within 2 business hours.</p>
+          <a href="listings.html" class="btn btn--secondary mt-24">Browse Listings</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Map Placeholder -->
+<div style="background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0">
+  <div style="height:240px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);flex-direction:column;gap:10px">
+    <span style="font-size:2rem">🗺️</span>
+    <span style="font-size:0.88rem;font-weight:500">Map will be embedded here — integrate Google Maps with your API key</span>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">RealtyCheck</div>
+        <p class="footer__brand-desc">Premium real estate advisory for Delhi-NCR's residential and commercial markets. RERA registered across Delhi, Haryana, and UP.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Navigate</div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="market.html">Market Insights</a></li>
+          <li><a href="listings.html">Listings</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Markets</div>
+        <ul class="footer__links">
+          <li><a href="market.html#residential">Gurugram</a></li>
+          <li><a href="market.html#residential">Noida</a></li>
+          <li><a href="market.html#residential">South Delhi</a></li>
+          <li><a href="market.html#commercial">Cyber City</a></li>
+          <li><a href="market.html#commercial">Aerocity</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Contact</div>
+        <ul class="footer__links">
+          <li><a href="mailto:hello@realtycheck.in">enquiries@realty-check.in</a></li>
+          <li><a href="tel:+911140001000">+91 9667667113</a></li>
+          <li><a href="#">3rd Floor, AIPL Master Piece</a></li>
+          <li><a href="#">Golf Course Road</a></li>
+          <li><a href="#">Sector 54, Gurgaon</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer__divider" />
+    <div class="footer__bottom">
+      <span>© 2012 RealtyCheck All rights reserved.</span>
+      <span>RERA Registered · Delhi · Haryana · UP</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('contact-form').classList.add('hidden');
+    document.getElementById('form-success').classList.remove('hidden');
+  });
+</script>
+</body>
+</html>
